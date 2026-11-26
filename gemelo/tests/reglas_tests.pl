@@ -14,7 +14,7 @@
 
 test(carga_s0_normal, [setup(cargar_escenario(s0_normal))]) :-
     ahora(T),
-    assertion(T == 45000),
+    assertion(T == 45400),
     medidor(acometida, _, _, _),
     medidor(p1_general, _, _, _),
     medidor(p1_motores, _, _, _),
@@ -79,11 +79,11 @@ test(carga_s5, [setup(cargar_escenario(s5))]) :-
 test(ultima_lectura_s0, [setup(cargar_escenario(s0_normal))]) :-
     ultima_lectura(acometida, kw, V, S),
     assertion(V == 25),
-    assertion(S == 44995).
+    assertion(S == 45395).
 
 test(edad_s0, [setup(cargar_escenario(s0_normal))]) :-
     edad(acometida, E),
-    assertion(E == 5).  % ahora(45000) - ultima(44995) = 5
+    assertion(E == 5).  % ahora(45400) - ultima(45395) = 5
 
 test(fresca_s0, [setup(cargar_escenario(s0_normal))]) :-
     fresca(acometida, kw, Estado),
