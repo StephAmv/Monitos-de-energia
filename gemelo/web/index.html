@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060d1a">
   <title>Gemelo digital — Monitor de energía</title>
+  <!-- version 4 -->
   <!-- Sin dependencias externas: nada de Tailwind CDN ni Google Fonts (fallaban en WSL/VM) -->
   <style>
 /* Gemelo digital - Monitor de energia
@@ -290,6 +291,11 @@ p { margin: 0; }
 .piso-item b { display: block; font-weight: 600; }
 .piso-item small { color: var(--texto-3); font: 11px var(--mono); }
 .piso-item .kw { font: 600 14px var(--mono); white-space: nowrap; }
+.piso-item { flex-wrap: wrap; }
+.piso-item > div { min-width: 0; }
+.piso-item > div:last-child { flex-wrap: wrap; justify-content: flex-end; }
+.contenido, .columna, .tarjeta { min-width: 0; }
+body { overflow-x: hidden; }
 
 /* ---------- Medidores ---------- */
 .leyenda { display: flex; gap: 14px; flex-wrap: wrap; font: 11px var(--mono); color: var(--texto-2); }
@@ -582,9 +588,9 @@ p { margin: 0; }
               <label><input type="radio" name="motor" value="bomba"><span>Bomba de cisterna</span><em>taller</em></label>
               <label><input type="radio" name="motor" value="extractor"><span>Extractor</span><em>taller</em></label>
             </div>
-            <div class="fila-entre mt"><span class="etiqueta-mono">Retraso</span><b class="mono acento" id="lbl-retraso">10 min</b></div>
+            <div class="fila-entre mt"><span class="etiqueta-mono">Retraso</span><b class="mono acento" id="lbl-retraso">1 min</b></div>
             <div class="segmentado" id="seg-retraso">
-              <button data-min="5">5 min</button><button data-min="10" class="activo">10 min</button><button data-min="15">15 min</button><button data-min="30">30 min</button>
+              <button data-min="1" class="activo">1 min</button><button data-min="2">2 min</button><button data-min="3">3 min</button><button data-min="5">5 min</button>
             </div>
             <button class="btn btn-primario ancho mt" id="btn-hipotesis"><svg class="ico"><use href="#i-play"/></svg> Probar hipótesis</button>
             <div class="comparacion oculto" id="hipotesis">
@@ -1076,7 +1082,9 @@ p { margin: 0; }
     const falt = lista(pick(d, "faltantes"));
     const f = $("#faltantes");
     if (falt.length) {
-      f.innerHTML = `Faltan ${falt.length} lectura(s) en la ventana (${esc(falt.map(x => hora(isNaN(+x) ? x : +x)).join(", "))}). Se rellenaron con el último valor, por eso la proyección es <b>estimación</b>.`;
+      const hs = falt.map(x => hora(isNaN(+x) ? x : +x)).sort();
+      const cuales = hs.length <= 4 ? hs.join(", ") : `de ${hs[0]} a ${hs[hs.length - 1]}`;
+      f.innerHTML = `Faltan ${hs.length} lectura${hs.length === 1 ? "" : "s"} en la ventana (${esc(cuales)}). Se rellenaron con el último valor, por eso la proyección es <b>estimación</b>.`;
       f.classList.remove("oculto");
     } else f.classList.add("oculto");
 
@@ -1119,7 +1127,7 @@ p { margin: 0; }
     b.disabled = false;
   }
 
-  let retrasoMin = 10;
+  let retrasoMin = 1;
   async function hipotesis() {
     const b = $("#btn-hipotesis"); b.disabled = true;
     const motor = $('input[name="motor"]:checked').value;
