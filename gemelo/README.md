@@ -1,8 +1,7 @@
 # #8 Monitor de energía — Gemelo digital (Prolog)
 
-**Autora:** Stephanie Ariana Medrano Vargas (23212013)  
-**Materia:** Programación Lógica y Funcional  
-**Fecha:** Noviembre 25, 2026
+**Autora:** Stephanie Ariana Medrano Vargas - 23212013  
+**Materia:** Programación Lógica y Funcional - 4:00 pm
 
 ## Qué es
 
@@ -34,6 +33,19 @@ swipl servidor.pl 9000
 # Probar la API
 ./probar_api.sh
 ```
+
+## Interfaz
+
+- Diseñada en **Google Stitch** (export original en `design/stitch/`).
+- `web/index.html` es un solo archivo, **sin dependencias externas** (sin Tailwind CDN ni Google Fonts).
+- La página **no contiene reglas del dominio**: solo consulta `/api/...` y pinta el estado que decide Prolog.
+- Vistas: **Panel** (ventana de demanda e hipótesis), **Medidores** (buses y topología), **Alarmas** (diagnóstico de caídas y situaciones), **Reparto** (laboratorio y oficinas).
+
+## Documentación
+
+- [Manual de uso (Gist)](docs/manual-gist.md)
+- [Declaración de uso de IA](docs/uso-ia.md)
+- [Supuestos](SUPUESTOS.md)
 
 ## Situaciones y predicados
 
