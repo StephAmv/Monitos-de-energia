@@ -1,5 +1,8 @@
 # Manual de uso — Gemelo digital del Monitor de energía
 
+**Autora:** Stephanie Ariana Medrano Vargas - 23212013  
+**Materia:** Programación Lógica y Funcional - 4:00 pm
+
 ---
 
 ## 1. Para qué sirve
